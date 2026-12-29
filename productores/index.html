@@ -185,7 +185,7 @@ $('tpl').onchange=$('modo').onchange=saveCfg;
 draw();
 
 // Datos compartidos: funcion de Netlify en /api/productores
-const PERF=['Fernando Cabeda','Mariano Santa Cruz','Diego Klaic','Juan Pablo Machado'],mem={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const PERF=['Fernando Cabeda','Mariano Santa Cruz','Diego Klaic','Pablo Machado'],nom=n=>n==='Juan Pablo Machado'?'Pablo Machado':n,mem={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const tok=(location.hash.match(/k=([\w-]+)/)||[])[1]||mem.get('productores-llave');
 let cambios=0,L={};
 async function api(op,x={}){const n=cambios,r=await fetch('/api/productores',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({op,...x})});
@@ -193,7 +193,7 @@ async function api(op,x={}){const n=cambios,r=await fetch('/api/productores',{me
   if(!r.ok){throw Error(d.error)}
   if(d.path){cambios++;L={...L};if(d.doc)L[d.path]=d.doc;else delete L[d.path];poner(L)}else if(d.docs&&(n===cambios||!ready))poner(L=d.docs);return d}
 function poner(l){const m=l['config/mensaje'];if(m){cfg={...cfg,...m};if(document.activeElement!==$('tpl'))$('tpl').value=cfg.tpl;$('modo').value=cfg.modo}
-  cs=Object.entries(l).filter(([p])=>p.startsWith('contactos/')).map(([p,d])=>({...d,id:p.slice(10)}));ready=true;draw()}
+  cs=Object.entries(l).filter(([p])=>p.startsWith('contactos/')).map(([p,d])=>({...d,por:nom(d.por),abre:nom(d.abre),id:p.slice(10)}));ready=true;draw()}
 const D={doc:path=>({set:data=>api('guardar',{path,data}),update:data=>api('actualizar',{path,data}),delete:()=>api('borrar',{path})})};
 const leer=()=>{if(!document.hidden&&document.body.classList.contains('on'))api('leer').catch(()=>say('Sin conexión. Se muestra la última lista cargada.'))};
 const fallo=t=>{document.body.classList.remove('on');$('qs').hidden=$('gente').hidden=true;$('e0').textContent=t};
@@ -203,6 +203,6 @@ $('salir').onclick=()=>document.body.classList.remove('on');
 PERF.forEach(n=>{const b=el('button',{textContent:n,className:'main'});b.onclick=()=>entrar(n);$('gente').append(b)});
 $('imp').onchange=async()=>{const f=$('imp').files[0];if(!f)return;say('Cargando la copia.');try{await api('importar',{docs:JSON.parse(await f.text())})}catch(e){say('No se pudo cargar ese archivo.')}$('imp').value=''};
 document.addEventListener('visibilitychange',leer);setInterval(leer,30000);
-if(!tok)fallo('Para entrar, abrí el link privado del grupo.');else if(PERF.includes(mem.get('productores-nombre')))entrar(mem.get('productores-nombre'));
+if(!tok)fallo('Para entrar, abrí el link privado del grupo.');else if(PERF.includes(nom(mem.get('productores-nombre'))))entrar(nom(mem.get('productores-nombre')));
 }
 </script></body></html>
