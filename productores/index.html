@@ -39,7 +39,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <label for="tpl">Texto<textarea id="tpl" rows="6"></textarea></label>
 <p class="mut">Se completan solos: {remitente} (quien inició sesión), {nombre}, {saludo} según la hora, {zona} y {origen}. Se guarda al salir del campo.</p>
 <label for="modo">En la computadora, el botón abre<select id="modo"><option value="web">WhatsApp Web</option><option value="app">La app de WhatsApp de escritorio</option></select></label>
-<p class="mut">En el celular siempre abre la app de WhatsApp.</p>
+<p class="mut">En el celular siempre abre la app de WhatsApp. Al tocar el botón, el mensaje también queda copiado para pegarlo.</p>
 </div></details>
 <div class="bar"><input id="q" type="search" placeholder="Buscar nombre, zona o número" aria-label="Buscar">
 <select id="fe" aria-label="Filtrar por estado"></select>
@@ -50,7 +50,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 #list li{display:grid;grid-template-columns:minmax(0,1fr) 170px 190px;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
 .nm{border:0;padding:0;min-height:28px;text-align:left;font-weight:600;font-size:17px;background:none;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
 .ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);padding:10px 14px}
-.wa{display:block}.go{display:grid;gap:6px}#list li{align-items:start}#empty{padding:36px 0;border-top:1px solid var(--rule);display:grid;gap:8px;max-width:60ch}
+.wa{display:block}.go{display:grid;gap:6px}.alt{min-height:44px;display:grid;place-items:center;border:1px solid var(--acc);border-radius:4px;color:var(--acc);font-weight:500;text-decoration:none}#list li{align-items:start}#empty{padding:36px 0;border-top:1px solid var(--rule);display:grid;gap:8px;max-width:60ch}
 @media(max-width:700px){#list li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#list li>div:first-child{grid-column:1/-1}}
 </style>
 <ul id="list"></ul>
@@ -103,8 +103,13 @@ const fmt=d=>d.split('-').reverse().join('/');
 const cuenta=()=>cs.filter(c=>c.enviado===hoy()&&c.por===perfil).length;
 function texto(c){const n=(c.nombre||'').trim().split(/\s+/)[0],v={remitente:perfil,nombre:n.charAt(0).toUpperCase()+n.slice(1).toLowerCase(),origen:(c.origen||'').trim(),zona:(c.zona||'').trim()||'tu zona',saludo:(h=>h<6||h>=20?'buenas noches':h<13?'buen día':'buenas tardes')(new Date().getHours())};
   return(c.propio||cfg.tpl).replace(/\{(remitente|nombre|origen|zona|saludo)\}/g,(_,k)=>v[k])}
-const movil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-function link(c){const t=encodeURIComponent(texto(c));return movil||cfg.modo==='app'?`https://wa.me/${c.id}?text=${t}`:`https://web.whatsapp.com/send?phone=${c.id}&text=${t}`}
+// Celular: por navegador, por sistema o por pantalla tactil (cubre el modo "sitio de escritorio")
+const tactil=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
+const movil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||!!navigator.userAgentData?.mobile||tactil||(navigator.maxTouchPoints>1&&/Mac|Linux/.test(navigator.platform));
+const cod=t=>encodeURIComponent(t).replace(/[!'()*]/g,x=>'%'+x.charCodeAt(0).toString(16).toUpperCase());
+function link(c,app){const q='phone='+c.id+'&text='+cod(texto(c));
+  if(app)return movil?'whatsapp://send?'+q:'https://wa.me/'+c.id+'?text='+cod(texto(c));
+  return movil||cfg.modo==='app'?'https://wa.me/'+c.id+'?text='+cod(texto(c)):'https://web.whatsapp.com/send?'+q}
 function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
 const say=t=>$('st').textContent=t;
 async function save(id,d){if(!db){say('Sin conexión con los datos: el cambio no se guardó.');return false}
@@ -114,11 +119,12 @@ function row(c){
   const inf=[c.zona,'+'+c.id,c.enviado&&'Escrito el '+fmt(c.enviado)+(c.por?' por '+c.por:''),c.estado==='Pendiente'&&c.abre&&c.abre!==perfil&&'Lo abrió '+c.abre+' el '+fmt(c.abreD)].filter(Boolean).join(' · ');
   const a=el('div',{},nm,el('p',{className:'mut',textContent:inf}));if(c.nota)a.append(el('p',{className:'mut',textContent:c.nota}));
   const s=el('select',{ariaLabel:'Estado de '+c.nombre});EST.forEach(x=>s.append(el('option',{textContent:x,value:x})));s.value=c.estado;s.onchange=()=>save(c.id,{estado:s.value});
-  let b;const no=c.estado==='No contactar'?'No contactar':c.nl==='falta'?'Falta No Llame':!perfil?'Elegí quién escribe':!c.origen?'Falta el origen':c.estado==='Pendiente'&&cuenta()>=MAX?'Seguí mañana':null;
+  let b,alt;const no=c.estado==='No contactar'?'No contactar':c.nl==='falta'?'Falta No Llame':!perfil?'Elegí quién escribe':!c.origen?'Falta el origen':c.estado==='Pendiente'&&cuenta()>=MAX?'Seguí mañana':null;
   if(no==='Falta No Llame'){b=el('button',{className:'wa off',textContent:'Consultar No Llame'});b.onclick=()=>$('nlb').click()}
   else if(no)b=el('span',{className:'wa off',textContent:no});
-  else{b=el('a',{className:'wa',textContent:'Abrir WhatsApp',href:link(c),target:'_blank',rel:'noopener noreferrer'});b.onclick=()=>{b.href=link(c);if(c.estado==='Pendiente'){asking.add(c.id);setTimeout(()=>draw(),300);save(c.id,{abre:perfil,abreD:hoy()})}}}
-  if(!no){const cp=el('button',{textContent:'Copiar mensaje'});cp.onclick=async()=>{try{await navigator.clipboard.writeText(texto(c));cp.textContent='Copiado'}catch(e){cp.textContent='No se pudo copiar'}setTimeout(()=>cp.textContent='Copiar mensaje',1800)};b=el('div',{className:'go'},b,cp)}
+  else{b=el('a',{className:'wa',textContent:'Abrir WhatsApp',href:link(c),target:'_blank',rel:'noopener noreferrer'});const al=()=>{navigator.clipboard?.writeText(texto(c)).catch(()=>{});if(c.estado==='Pendiente'){asking.add(c.id);setTimeout(()=>draw(),300);save(c.id,{abre:perfil,abreD:hoy()})}};
+    b.onclick=()=>{b.href=link(c);al()};alt=el('a',{className:'alt',textContent:'Abrir en la app',href:link(c,1),rel:'noopener noreferrer'});if(!movil)alt.target='_blank';alt.onclick=()=>{alt.href=link(c,1);al()}}
+  if(!no){const cp=el('button',{textContent:'Copiar mensaje'});cp.onclick=async()=>{try{await navigator.clipboard.writeText(texto(c));cp.textContent='Copiado'}catch(e){cp.textContent='No se pudo copiar'}setTimeout(()=>cp.textContent='Copiar mensaje',1800)};b=el('div',{className:'go'},b,alt,cp)}
   li.append(a,s,b);
   if(asking.has(c.id)&&c.estado==='Pendiente'){const y=el('button',{className:'main',textContent:'Sí, enviado'}),n=el('button',{textContent:'No'});
     y.onclick=async()=>{y.disabled=true;if(await save(c.id,{estado:'Contactado',enviado:hoy(),por:perfil}))asking.delete(c.id)};n.onclick=()=>{asking.delete(c.id);draw()};
