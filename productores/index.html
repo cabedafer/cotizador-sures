@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8">
+<title>Contactos de productores</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-title" content="Productores"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="theme-color" content="#0b5d63">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#566067,#a3b0b2);--rule:light-dark(#d5dadb,#2b383b);--acc:light-dark(#0b5d63,#7fd0d3);--on:light-dark(#fff,#0d1416);--soft:light-dark(#eaf2f2,#162528);--bad:light-dark(#a3271c,#ff9d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main,header>div{max-width:1240px;margin:auto;padding:24px max(16px,4vw)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h1{font-size:clamp(30px,5vw,42px)}h2{font-size:23px}
+p{margin:0}.mut{color:var(--mut);font-size:14px}
+input,select,textarea,button,.wa{font:inherit;min-height:44px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:9px 12px}
+input,textarea{width:100%}textarea{resize:vertical}
+button{cursor:pointer;font-weight:500}.main,.wa{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600;text-decoration:none;text-align:center}
+.off{background:var(--soft);color:var(--mut);border-color:var(--rule);font-weight:500}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:light-dark(#0b5d63,#0a3337);color:#fff}
+header>div{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+#nums{display:flex;gap:28px}#nums b{display:block;font:400 30px/1.1 "Libre Caslon Text",Georgia,serif}#nums span{font-size:14px}
+</style>
+<style>#login{min-height:100dvh;display:grid;place-items:center;padding:16px}#fl{width:min(380px,100%);display:grid;gap:14px}#gente{display:grid;gap:10px}#gente button{min-height:54px;font-size:17px}#salir{min-height:36px;padding:4px 12px;background:none;color:#fff;border-color:#ffffff80}body:not(.on)>header,body:not(.on)>main{display:none}body.on #login{display:none}</style>
+<section id="login"><div id="fl"><h1>Contactos de productores</h1><p class="mut">Grupo Sures</p><p id="qs">¿Quién sos?</p><div id="gente"></div><p class="err" id="e0" role="alert"></p></div></section>
+<header><div><h1>Contactos de productores</h1><p id="yo"></p><div id="nums"></div><button id="salir" type="button">Cambiar de nombre</button></div></header>
+<main>
+<style>
+#msg{border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:20px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--acc)}
+#msg>div{display:grid;gap:10px;max-width:760px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}.bar input{flex:1 1 220px;width:auto}
+</style>
+<details id="msg"><summary>Mensaje predeterminado</summary><div>
+<label for="tpl">Texto<textarea id="tpl" rows="6"></textarea></label>
+<p class="mut">Se completan solos: {remitente} (quien inició sesión), {nombre}, {saludo} según la hora, {zona} y {origen}. Se guarda al salir del campo.</p>
+<label for="modo">En la computadora, el botón abre<select id="modo"><option value="web">WhatsApp Web</option><option value="app">La app de WhatsApp de escritorio</option></select></label>
+<p class="mut">En el celular siempre abre la app de WhatsApp.</p>
+</div></details>
+<div class="bar"><input id="q" type="search" placeholder="Buscar nombre, zona o número" aria-label="Buscar">
+<select id="fe" aria-label="Filtrar por estado"></select>
+<button id="nlb" hidden>Registro No Llame</button><button id="paste">Pegar varios</button><button id="add" class="main">Agregar contacto</button></div>
+<p id="st" class="mut" role="status">Cargando contactos.</p>
+<style>
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) 170px 190px;gap:8px 16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.nm{border:0;padding:0;min-height:28px;text-align:left;font-weight:600;font-size:17px;background:none;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.ask{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--soft);padding:10px 14px}
+.wa{display:block}.go{display:grid;gap:6px}#list li{align-items:start}#empty{padding:36px 0;border-top:1px solid var(--rule);display:grid;gap:8px;max-width:60ch}
+@media(max-width:700px){#list li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#list li>div:first-child{grid-column:1/-1}}
+</style>
+<ul id="list"></ul>
+<div id="empty" hidden><h2>Todavía no hay contactos</h2><p>Agregá uno, o pegá varios desde Excel con nombre, celular, zona y de dónde lo conocés.</p><label for="imp">Cargar la copia de la lista (datos.json)<input id="imp" type="file" accept=".json,application/json"></label></div>
+<button id="more" hidden>Mostrar más</button>
+</main>
+<style>
+dialog{width:min(620px,calc(100vw - 24px));max-height:92dvh;overflow:auto;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:22px}
+dialog::backdrop{background:#0009}form{display:grid;gap:14px;margin-top:14px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.act{display:flex;flex-wrap:wrap;gap:10px}.act .del{margin-left:auto;color:var(--bad)}.err{color:var(--bad);font-size:14px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Contacto</h2><form id="f">
+<div class="two"><label for="nombre">Nombre<input id="nombre" required autocomplete="off"></label><label for="tel">Celular<input id="tel" required inputmode="tel" placeholder="011 5555-5555" autocomplete="off"></label></div>
+<label for="zona">Zona<input id="zona" autocomplete="off"></label>
+<label for="origen">De dónde lo conocés <input id="origen" required placeholder="Me pasó tu contacto Juan Pérez." autocomplete="off"></label>
+<label for="propio">Mensaje solo para este contacto<textarea id="propio" rows="4" placeholder="Vacío: usa el predeterminado"></textarea></label>
+<label for="nota">Notas y próximo paso<textarea id="nota" rows="2"></textarea></label>
+<p class="err" id="e1" role="alert"></p>
+<div class="act"><button class="main">Guardar</button><button type="button" data-x>Cancelar</button><button type="button" class="del" id="del">Eliminar</button></div></form></dialog>
+<dialog id="dp" aria-labelledby="pt"><h2 id="pt">Pegar varios</h2><form id="fp">
+<p class="mut">Una fila por contacto, copiada desde Excel: nombre, celular, zona, de dónde lo conocés. Hasta 100 por vez. Los números ya cargados se saltean.</p>
+<label for="lote">Filas<textarea id="lote" rows="8" required></textarea></label>
+<label for="olote">De dónde los conocés, para las filas que no lo traen<input id="olote" placeholder="Nos conocimos en el evento de AAPAS." autocomplete="off"></label>
+<p class="err" id="e2" role="alert"></p>
+<div class="act"><button class="main">Cargar</button><button type="button" data-x>Cancelar</button></div></form></dialog>
+<dialog id="dn" aria-labelledby="nt"><h2 id="nt">Registro No Llame</h2><form id="fn">
+<p>Se consulta en <a href="https://nollame.aaip.gob.ar" target="_blank" rel="noopener noreferrer" style="color:var(--acc)">nollame.aaip.gob.ar</a>. Al terminar, se activan todos los botones de WhatsApp juntos.</p>
+<label for="nums2">Números para consultar<textarea id="nums2" rows="5" readonly></textarea></label>
+<div class="act"><button type="button" id="cpn">Copiar números</button></div>
+<label for="ins">Números que figuran inscriptos, uno por línea<textarea id="ins" rows="5" placeholder="Vacío si no hay ninguno"></textarea></label>
+<label for="hecho" style="display:flex;gap:10px;align-items:center"><input id="hecho" type="checkbox" required style="width:22px;min-height:22px;flex:none">Consulté todos estos números en el registro</label>
+<p class="err" id="e3" role="alert"></p>
+<div class="act"><button class="main">Bloquear inscriptos y habilitar el resto</button><button type="button" data-x>Cancelar</button></div></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),MAX=20,EST=['Pendiente','Contactado','Respondió','Reunión','Sumado','No contactar'];
+const DEF="¡Hola {nombre}, {saludo}! ¿Cómo estás? 👋\n\nMi nombre es {remitente}, de *Grupo Sures*.\n\nSomos una organización creada por productores, para productores.\n\nActualmente operamos con *Federación Patronal*, *Sancor Seguros* y *Allianz*, y hoy estamos sumando colegas que busquen agilizar su día a día con soporte real, cotización rápida y buenas condiciones comerciales.\n\nQuedamos a disposición para lo que necesites, también si querés coordinar una reunión o tenés alguna duda.";
+let perfil='';
+let db=null,cs=[],cfg={tpl:DEF,modo:'web'},ready=false,editing=null,shown=100;const asking=new Set(),rows=new Map();
+// Celular argentino a formato internacional 549 + 10 dígitos
+function norm(t){let s=String(t).replace(/\D/g,'').replace(/^00/,'');
+  if(s.length>10&&s.startsWith('54'))s=s.slice(2);
+  if(s.length>10&&s.startsWith('9'))s=s.slice(1);
+  s=s.replace(/^0/,'');
+  if(s.length===12)for(const n of(s.startsWith('11')?[2]:[3,4]))if(s.substr(n,2)==='15'){s=s.slice(0,n)+s.slice(n+2);break}
+  if(s.length===10&&s.startsWith('15'))s='11'+s.slice(2);
+  return /^[123]\d{9}$/.test(s)?'549'+s:null}
+const hoy=()=>{const d=new Date();return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=d=>d.split('-').reverse().join('/');
+const cuenta=()=>cs.filter(c=>c.enviado===hoy()&&c.por===perfil).length;
+function texto(c){const n=(c.nombre||'').trim().split(/\s+/)[0],v={remitente:perfil,nombre:n.charAt(0).toUpperCase()+n.slice(1).toLowerCase(),origen:(c.origen||'').trim(),zona:(c.zona||'').trim()||'tu zona',saludo:(h=>h<6||h>=20?'buenas noches':h<13?'buen día':'buenas tardes')(new Date().getHours())};
+  return(c.propio||cfg.tpl).replace(/\{(remitente|nombre|origen|zona|saludo)\}/g,(_,k)=>v[k])}
+const movil=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+function link(c){const t=encodeURIComponent(texto(c));return movil||cfg.modo==='app'?`https://wa.me/${c.id}?text=${t}`:`https://web.whatsapp.com/send?phone=${c.id}&text=${t}`}
+function el(t,p={},...k){const e=Object.assign(document.createElement(t),p);e.append(...k);return e}
+const say=t=>$('st').textContent=t;
+async function save(id,d){if(!db){say('Sin conexión con los datos: el cambio no se guardó.');return false}
+  try{await db.doc('contactos/'+id).update(d);return true}catch(e){say('No se pudo guardar el cambio. Probá de nuevo.');draw(true);return false}}
+function row(c){
+  const li=el('li'),nm=el('button',{className:'nm',textContent:c.nombre});nm.onclick=()=>abrir(c.id);
+  const inf=[c.zona,'+'+c.id,c.enviado&&'Escrito el '+fmt(c.enviado)+(c.por?' por '+c.por:''),c.estado==='Pendiente'&&c.abre&&c.abre!==perfil&&'Lo abrió '+c.abre+' el '+fmt(c.abreD)].filter(Boolean).join(' · ');
+  const a=el('div',{},nm,el('p',{className:'mut',textContent:inf}));if(c.nota)a.append(el('p',{className:'mut',textContent:c.nota}));
+  const s=el('select',{ariaLabel:'Estado de '+c.nombre});EST.forEach(x=>s.append(el('option',{textContent:x,value:x})));s.value=c.estado;s.onchange=()=>save(c.id,{estado:s.value});
+  let b;const no=c.estado==='No contactar'?'No contactar':c.nl==='falta'?'Falta No Llame':!perfil?'Elegí quién escribe':!c.origen?'Falta el origen':c.estado==='Pendiente'&&cuenta()>=MAX?'Seguí mañana':null;
+  if(no==='Falta No Llame'){b=el('button',{className:'wa off',textContent:'Consultar No Llame'});b.onclick=()=>$('nlb').click()}
+  else if(no)b=el('span',{className:'wa off',textContent:no});
+  else{b=el('a',{className:'wa',textContent:'Abrir WhatsApp',href:link(c),target:'_blank',rel:'noopener noreferrer'});b.onclick=()=>{b.href=link(c);if(c.estado==='Pendiente'){asking.add(c.id);setTimeout(()=>draw(),300);save(c.id,{abre:perfil,abreD:hoy()})}}}
+  if(!no){const cp=el('button',{textContent:'Copiar mensaje'});cp.onclick=async()=>{try{await navigator.clipboard.writeText(texto(c));cp.textContent='Copiado'}catch(e){cp.textContent='No se pudo copiar'}setTimeout(()=>cp.textContent='Copiar mensaje',1800)};b=el('div',{className:'go'},b,cp)}
+  li.append(a,s,b);
+  if(asking.has(c.id)&&c.estado==='Pendiente'){const y=el('button',{className:'main',textContent:'Sí, enviado'}),n=el('button',{textContent:'No'});
+    y.onclick=async()=>{y.disabled=true;if(await save(c.id,{estado:'Contactado',enviado:hoy(),por:perfil}))asking.delete(c.id)};n.onclick=()=>{asking.delete(c.id);draw()};
+    li.append(el('div',{className:'ask'},el('span',{textContent:'¿Enviaste el mensaje?'}),y,n))}
+  return li}
+function draw(force){
+  const n=cuenta(),nums=[[cs.filter(c=>c.estado==='Pendiente').length,'pendientes'],[cs.filter(c=>['Respondió','Reunión','Sumado'].includes(c.estado)).length,'respondieron'],[n+' / '+MAX,'escritos hoy']];
+  $('nums').replaceChildren(...nums.map(([a,b])=>el('div',{},el('b',{textContent:a}),el('span',{textContent:b}))));
+  $('nlb').hidden=!cs.some(c=>c.nl==='falta');
+  if(!ready)return;
+  const q=$('q').value.trim().toLowerCase(),fe=$('fe').value;
+  const v=cs.filter(c=>(!fe||c.estado===fe)&&(!q||[c.nombre,c.zona,c.id,c.nota,c.por].join(' ').toLowerCase().includes(q))).sort((a,b)=>EST.indexOf(a.estado)-EST.indexOf(b.estado)||a.nombre.localeCompare(b.nombre,'es'));
+  const vis=v.slice(0,shown),keep=new Set(vis.map(c=>c.id));
+  for(const[k,r]of rows)if(!keep.has(k)){r.li.remove();rows.delete(k)}
+  vis.forEach((c,i)=>{const key=JSON.stringify([c,cfg,perfil,asking.has(c.id),n>=MAX,hoy()]);let r=rows.get(c.id);
+    if(!r||r.key!==key||force){const li=row(c);if(r)r.li.replaceWith(li);r={key,li};rows.set(c.id,r)}
+    if($('list').children[i]!==r.li)$('list').insertBefore(r.li,$('list').children[i]||null)});
+  $('empty').hidden=cs.length>0;$('more').hidden=v.length<=shown;
+  if(cs.length&&!v.length)say('Ningún contacto coincide con el filtro.');else if(cs.length)say(v.length+(v.length===1?' contacto':' contactos'));else say('')}
+const F=['nombre','tel','zona','origen','propio','nota'];
+function abrir(id,vals){const c=cs.find(x=>x.id===id);editing=c?id:null;$('dt').textContent=c?'Editar contacto':'Agregar contacto';
+  F.forEach(k=>$(k).value=vals?vals[k]||'':c?(k==='tel'?'+'+c.id:c[k]||''):'');$('del').hidden=!c;$('del').textContent='Eliminar';$('e1').textContent='';if(!$('dlg').open)$('dlg').showModal()}
+$('f').onsubmit=async e=>{e.preventDefault();const id=norm($('tel').value);
+  if(!id){$('e1').textContent='El celular no parece válido. Va con código de área, por ejemplo 011 5555-5555.';return}
+  if(id!==editing&&cs.some(c=>c.id===id)){$('e1').textContent='Ese número ya está en la lista.';return}
+  if(!db||!ready){$('e1').textContent='Los datos todavía no están disponibles. Probá en unos segundos.';return}
+  const old=cs.find(c=>c.id===editing)||{estado:'Pendiente',enviado:''},d={por:old.por||'',abre:old.abre||'',abreD:old.abreD||'',estado:old.estado,enviado:old.enviado||'',nl:editing===id?old.nl||'':old.nl?'falta':''};
+  ['nombre','zona','origen','propio','nota'].forEach(k=>d[k]=$(k).value.trim());
+  if(!d.nombre||!d.origen){$('e1').textContent='Completá el nombre y de dónde lo conocés.';return}
+  try{await db.doc('contactos/'+id).set(d);if(editing&&editing!==id)await db.doc('contactos/'+editing).delete();editing=null;$('dlg').close()}catch(x){$('e1').textContent='No se pudo guardar. Probá de nuevo.'}};
+$('del').onclick=async()=>{if($('del').textContent==='Eliminar'){$('del').textContent='Confirmar eliminación';return}
+  try{await db.doc('contactos/'+editing).delete();$('dlg').close()}catch(x){$('e1').textContent='No se pudo eliminar.'}};
+$('fp').onsubmit=async e=>{e.preventDefault();if(!db||!ready){$('e2').textContent='Los datos todavía no están disponibles.';return}
+  const ls=$('lote').value.split(/\r?\n/).filter(l=>l.trim());if(ls.length>100){$('e2').textContent='Son '+ls.length+' filas. Pegá hasta 100 por vez.';return}
+  const have=new Set(cs.map(c=>c.id)),bad=[];let ok=0,dup=0;const b=$('fp').querySelector('.main');b.disabled=true;
+  try{for(const l of ls){const[n,t,z,o]=l.split(l.includes('\t')?'\t':';').map(x=>x.trim()),id=norm(t||''),or=o||$('olote').value.trim();
+    if(!n||!id||!or){bad.push(l);continue}if(have.has(id)){dup++;continue}
+    await db.doc('contactos/'+id).set({nombre:n,zona:z||'',origen:or,propio:'',nota:'',estado:'Pendiente',enviado:''});have.add(id);ok++}
+    $('lote').value=bad.join('\n');$('e2').textContent=`Cargados: ${ok}. Repetidos: ${dup}.`+(bad.length?` Con error: ${bad.length}; quedaron arriba. Revisá nombre, celular con código de área y origen.`:'');
+  }catch(x){$('e2').textContent=`Se cargaron ${ok} y se cortó. Volvé a cargar: los repetidos se saltean.`}b.disabled=false};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('add').onclick=()=>abrir(null);$('paste').onclick=()=>{$('e2').textContent='';$('dp').showModal()};
+const falta=()=>cs.filter(c=>c.nl==='falta');
+$('nlb').onclick=()=>{$('nums2').value=falta().map(c=>c.id.slice(3)).join('\n');$('ins').value='';$('hecho').checked=false;$('e3').textContent='';$('dn').showModal()};
+$('cpn').onclick=async()=>{try{await navigator.clipboard.writeText($('nums2').value);$('cpn').textContent='Copiados'}catch(e){$('nums2').select()}};
+$('fn').onsubmit=async e=>{e.preventDefault();const ls=$('ins').value.split(/[\n,;]+/).filter(x=>x.trim()),ids=ls.map(norm);
+  if(ids.includes(null)){$('e3').textContent='No reconozco este número: '+ls[ids.indexOf(null)].trim();return}
+  const ver=new Set($('nums2').value.split('\n').map(norm)),b=$('fn').querySelector('.main');let no=0,si=0;b.disabled=true;
+  try{for(const c of falta().filter(c=>ver.has(c.id))){if(ids.includes(c.id)){await db.doc('contactos/'+c.id).update({nl:'inscripto',estado:'No contactar'});no++}else{await db.doc('contactos/'+c.id).update({nl:'ok'});si++}}
+    $('dn').close();say(`Habilitados: ${si}. Bloqueados por No Llame: ${no}.`)}catch(x){$('e3').textContent='Se cortó antes de terminar. Volvé a intentarlo.'}b.disabled=false};
+$('fe').append(el('option',{value:'',textContent:'Todos los estados'}),...EST.map(x=>el('option',{value:x,textContent:x})));
+$('q').oninput=$('fe').onchange=()=>{shown=100;draw()};$('more').onclick=()=>{shown+=100;draw()};
+$('tpl').value=DEF;
+async function saveCfg(){if(!db||!ready){say('Los datos todavía no están disponibles: el mensaje no se guardó.');return}
+  const c={tpl:$('tpl').value.trim()||DEF,modo:$('modo').value};
+  try{await db.doc('config/mensaje').set(c);cfg=c;draw();say('Mensaje guardado.')}catch(e){say('No se pudo guardar el mensaje.')}}
+$('tpl').onchange=$('modo').onchange=saveCfg;
+draw();
+
+// Datos compartidos: funcion de Netlify en /api/productores
+const PERF=['Fernando Cabeda','Mariano Santa Cruz','Diego Klaic','Juan Pablo Machado'],mem={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const tok=(location.hash.match(/k=([\w-]+)/)||[])[1]||mem.get('productores-llave');
+let cambios=0,L={};
+async function api(op,x={}){const n=cambios,r=await fetch('/api/productores',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({op,...x})});
+  const d=await r.json().catch(()=>({error:'red'}));
+  if(!r.ok){throw Error(d.error)}
+  if(d.path){cambios++;L={...L};if(d.doc)L[d.path]=d.doc;else delete L[d.path];poner(L)}else if(d.docs&&(n===cambios||!ready))poner(L=d.docs);return d}
+function poner(l){const m=l['config/mensaje'];if(m){cfg={...cfg,...m};if(document.activeElement!==$('tpl'))$('tpl').value=cfg.tpl;$('modo').value=cfg.modo}
+  cs=Object.entries(l).filter(([p])=>p.startsWith('contactos/')).map(([p,d])=>({...d,id:p.slice(10)}));ready=true;draw()}
+const D={doc:path=>({set:data=>api('guardar',{path,data}),update:data=>api('actualizar',{path,data}),delete:()=>api('borrar',{path})})};
+const leer=()=>{if(!document.hidden&&document.body.classList.contains('on'))api('leer').catch(()=>say('Sin conexión. Se muestra la última lista cargada.'))};
+const fallo=t=>{document.body.classList.remove('on');$('qs').hidden=$('gente').hidden=true;$('e0').textContent=t};
+async function entrar(n){perfil=n;mem.set('productores-nombre',n);$('yo').textContent='Escribe '+n;asking.clear();document.body.classList.add('on');draw();
+  if(!ready)try{db=D;await api('leer');mem.set('productores-llave',tok)}catch(e){fallo(e.message==='sesion'?'Este link no es válido. Pedí el link actual del grupo.':'Sin conexión. Recargá la página.')}}
+$('salir').onclick=()=>document.body.classList.remove('on');
+PERF.forEach(n=>{const b=el('button',{textContent:n,className:'main'});b.onclick=()=>entrar(n);$('gente').append(b)});
+$('imp').onchange=async()=>{const f=$('imp').files[0];if(!f)return;say('Cargando la copia.');try{await api('importar',{docs:JSON.parse(await f.text())})}catch(e){say('No se pudo cargar ese archivo.')}$('imp').value=''};
+document.addEventListener('visibilitychange',leer);setInterval(leer,30000);
+if(!tok)fallo('Para entrar, abrí el link privado del grupo.');else if(PERF.includes(mem.get('productores-nombre')))entrar(mem.get('productores-nombre'));
+}
+</script></body></html>
