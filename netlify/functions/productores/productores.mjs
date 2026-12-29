@@ -44,6 +44,20 @@ export default async (req) => {
       for (let i = 0; i < e.length; i += 25) await Promise.all(e.slice(i, i + 25).map(([p, d]) => store.setJSON("docs/" + p, d, { onlyIfNew: true })));
       return out(await todo(store));
     }
+    // Imagen del mensaje: el archivo va aparte y docs/config/imagen solo avisa que version hay
+    if (b.op === "imagen") return json({ imagen: (await store.get("imagen", { type: "json" })) || null });
+    if (b.op === "subir-imagen") {
+      if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.data || "") || b.data.length > 3e6) return json({ error: "imagen" }, 400);
+      const doc = { v: Date.now() };
+      await store.setJSON("imagen", { ...doc, data: b.data });
+      await store.setJSON("docs/config/imagen", doc);
+      return json({ path: "config/imagen", doc });
+    }
+    if (b.op === "quitar-imagen") {
+      await store.delete("docs/config/imagen");
+      await store.delete("imagen");
+      return json({ path: "config/imagen", doc: null });
+    }
     if (!RUTA.test(b.path || "")) return json({ error: "pedido" }, 400);
     if (b.op !== "borrar" && (!b.data || typeof b.data !== "object" || JSON.stringify(b.data).length > 20000)) return json({ error: "pedido" }, 400);
     if (!["guardar", "actualizar", "borrar"].includes(b.op)) return json({ error: "pedido" }, 400);
